@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  font-family: 'Inter', sans-serif;
+}
+
+@layer components {
+  .field-input {
+    @apply w-full bg-white/60 border border-paper-line rounded-sm px-3 py-2 text-sm text-ink
+      placeholder:text-ink/30 focus:outline-none focus:ring-2 focus:ring-brass-500 focus:border-transparent
+      transition-shadow;
+  }
+}
+
+/* punch hole on each catalog card */
+.catalog-hole {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #12172A;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* ruled index-card lines behind the author/meta block */
+.catalog-rule {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 21px,
+    #C9BFA0 22px
+  );
+}
+
+/* soft page-turn entrance for modals */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-card-in {
+  animation: card-in 0.18s ease-out;
+}
